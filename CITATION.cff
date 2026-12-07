@@ -7,6 +7,8 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
+doi: "10.5281/zenodo.24934463"
+url: "https://doi.org/10.5281/zenodo.24934463"
 preferred-citation:
   type: unpublished
   title: "Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes"
@@ -16,5 +18,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.24934463"
+  url: "https://doi.org/10.5281/zenodo.24934463"
   notes: "Preprint, December 7, 2026."
   license: CC-BY-4.0

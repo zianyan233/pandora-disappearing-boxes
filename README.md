@@ -1,6 +1,6 @@
 # Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes
 
-![Zenodo deposit pending](https://img.shields.io/badge/Zenodo-pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24934463.svg)](https://doi.org/10.5281/zenodo.24934463)
 
 **Yuanhongde Wang** · December 7, 2026 · cs.GT / cs.DS · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -61,4 +61,4 @@ The bibliography is in [references.bib](paper/references.bib). The [corresponden
 
 ## Citation and licenses
 
-The manuscript source and PDF are © 2026 Yuanhongde Wang and licensed under [CC BY 4.0](paper/LICENSE). The verification code and accompanying software documentation use the [MIT License](LICENSE). Citation metadata includes a preferred citation for the preprint. [CITATION.cff](CITATION.cff) · [Zenodo metadata](.zenodo.json)
+The manuscript source and PDF are © 2026 Yuanhongde Wang and licensed under [CC BY 4.0](paper/LICENSE). The verification code and accompanying software documentation use the [MIT License](LICENSE). Citation metadata includes a preferred citation for the preprint (Zenodo DOI: [`10.5281/zenodo.24934463`](https://doi.org/10.5281/zenodo.24934463)). [CITATION.cff](CITATION.cff) · [Zenodo metadata](.zenodo.json)
