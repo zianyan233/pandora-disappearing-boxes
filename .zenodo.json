@@ -1,0 +1,23 @@
+{
+  "title": "Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "Preprint and exact verification materials. The better of the two priority orders in Conjecture 21 has sharp worst-case ratio one half against immediate commitment. The paper also gives exact limits on Example 14, a tight Lagrangian gap under permanent recall, and finite separations between four policy classes. The manuscript is licensed under CC BY 4.0 and the verification code under MIT.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-07",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Pandora's box",
+    "stochastic search",
+    "immediate commitment",
+    "adaptivity gap",
+    "cs.GT",
+    "cs.DS"
+  ]
+}

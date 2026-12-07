@@ -1,0 +1,38 @@
+[Conjecture 21] T=128, n=340282366920938463463374607431768211455, B=20769187434139310514121985316880384, split prefix=1267650600228229401496703205376, d=86
+  candidate upper=131/128, split-list lower=221691143/133169152, ratio upper=136290304/221691143
+[Recall and the Lagrangian] T=128, d=114, E_n lower=30119785074/264225025
+  R,U optimum upper=65/64, dual lower=8120718935823/4329062809600, ratio upper=338208032000/624670687371
+[Two-type fixed lists, R] a=513/1000, b=1541/1000, limit superior <= 3889543/5000000 < 389/500
+[Four-box hierarchy] x=1/2, boxes=AABB
+  A: high=8, p=1/4, cost=1/4
+  B: high=4, p=3/4, cost=0
+  Lagrangian=2531/512, minimizer=5/2, slopes=-75/256,31/256
+  t*=1453/587, ALG=58733/16384, eligible order=BBAA
+  R: OPT=2095/512, list=16515/4096 (BAAB), block=16319/4096 (BBAA), first-open=7793/2048,2095/512
+     optimal flow: expected reward=17575/4096, expected cost=815/4096, terminal mass=1
+  U: OPT=15259/4096, list=61021/16384 (ABBA), block=14995/4096 (AABB), first-open=15259/4096,58733/16384
+     optimal flow: expected reward=16499/4096, expected cost=155/512, terminal mass=1
+  C: OPT=15259/4096, list=61021/16384 (ABBA), block=14995/4096 (AABB), first-open=15259/4096,58733/16384
+     optimal flow: expected reward=16499/4096, expected cost=155/512, terminal mass=1
+[Free sure box] x=1/2, boxes=ABBBB
+  A: high=1, p=1, cost=0
+  B: high=4, p=1/16, cost=0
+  Lagrangian=6571/5120, minimizer=4/5, slopes=-1451/16384,317/512
+  t*=22188/34219, ALG=1, eligible order=ABBBB
+  R: OPT=84524269/67108864, list=84524269/67108864 (ABBBB), block=84524269/67108864 (ABBBB), first-open=84524269/67108864,61171021/67108864
+     optimal flow: expected reward=84524269/67108864, expected cost=0, terminal mass=1
+  U: OPT=1, list=1 (ABBBB), block=1 (ABBBB), first-open=1,1790543/2097152
+     optimal flow: expected reward=1, expected cost=0, terminal mass=1
+  C: OPT=1, list=1 (ABBBB), block=1 (ABBBB), first-open=1,1790543/2097152
+     optimal flow: expected reward=1, expected cost=0, terminal mass=1
+[Equal high rewards, both costs positive] x=1/2, boxes=ABBBB
+  A: high=8, p=1, cost=7
+  B: high=8, p=1/16, cost=1/4
+  Lagrangian=6571/5120, minimizer=4/5, slopes=-1451/16384,317/512
+  t*=22188/34219, ALG=1, eligible order=ABBBB
+  R: OPT=1, list=1 (ABBBB), block=1 (ABBBB), first-open=1,1790543/2097152
+     optimal flow: expected reward=8, expected cost=7, terminal mass=1
+  U: OPT=1, list=1 (ABBBB), block=1 (ABBBB), first-open=1,1790543/2097152
+     optimal flow: expected reward=8, expected cost=7, terminal mass=1
+  C: OPT=1, list=1 (ABBBB), block=1 (ABBBB), first-open=1,1790543/2097152
+     optimal flow: expected reward=8, expected cost=7, terminal mass=1

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint for the mathematical results."
+type: software
+title: "Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 7, 2026."
+  license: CC-BY-4.0

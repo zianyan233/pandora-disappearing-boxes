@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\hypersetup{pdftitle={Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes},pdfauthor={Yuanhongde Wang},pdfkeywords={Pandora's box, stochastic search, disappearing alternatives, adaptivity gap}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)^+}
+\newcommand{\wrd}[1]{\textsf{#1}}
+\raggedbottom
+\title{Refuting Conjecture 21 and Separating Policy Classes in Pandora's Box with Disappearing Boxes}
+\author{Yuanhongde Wang\thanks{Generative AI assisted in drafting the manuscript, developing the proofs, and preparing the verification code. The accompanying Python program recomputes the finite certificates with exact arithmetic. Lean checks the stated finite comparisons and four-box Bellman and flow identities. The asymptotic arguments are proved in the text.}\\[2pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture 21 of Nanda Kishore B asks whether two priority orders, each paired with its best threshold and tie-breaking, attain \(1-1/e\) of the immediate-commitment optimum for two-point boxes. For every common survival probability strictly between zero and one, their sharp worst-case ratio is \(1/2\). A single sure box added to Example 14 suffices. A finite instance gives a ratio at most \(136290304/221691143\), including with strictly positive costs. On Example 14 itself we compute the exact limiting values of the split list, the adaptive optimum, and the Lagrangian bound. With two positive-cost types the Lagrangian can approach twice the optimum even with permanent recall. Four boxes already strictly separate adaptive inspection, fixed lists, block-wise lists, and the balancing threshold in both removal models. Finally, on a free-inspection family with permanent recall every fixed list falls below \(0.778\) of the adaptive optimum.
+\end{abstract}
+
+\section{The model and the two proposed orders}
+At the start of each round the searcher sees which boxes remain. Inspecting box \(i\) costs \(c_i\ge0\) and reveals an independent nonnegative reward \(V_i\) of known finite support. The searcher may stop immediately, either before inspection or after seeing the reward. On continuation each other unopened box survives independently with probability \(x\). In variant R all inspected rewards remain collectible. In variant U each uncollected opened box, including the one just inspected, independently survives that continuation with probability \(x\). When no unopened boxes remain the searcher stops. Utility is the single collected reward (possibly zero) less all inspection costs. Write \(O_R,O_U\) for the optima. Under immediate commitment a reward must be collected in its inspection round or discarded. Its optimum \(O_C\) is common to both variants and \(O_C\le O_U\le O_R\).
+
+A fixed list specifies a subset and an order in advance. On inspection it must open its first surviving unopened entry. Passing a missing entry consumes no round. Its stopping decision can use the entire observed history. Under Definition~13 of \cite{kishore} a block-wise list includes each identical type in full and consecutively, or omits it. An adaptive policy can also use the observations to choose its next box.
+
+For box \(i\) take the reservation value \(r_i\) solving \(\E\pos{V_i-r_i}=c_i\), using the maximum support point when \(c_i=0\). The capped reward is \(Y_i=\min(V_i,r_i)\) and \(w_i(t)=\E\pos{Y_i-t}\). A two-point box pays \(h_i>0\) with probability \(p_i\) and zero otherwise. A sure box has \(p_i=1\). For \(t\ge0\) its weight is \(p_i\pos{r_i-t}\). An eligible box has positive weight. A threshold rule scans all eligible boxes and takes the first observed raw reward strictly above \(t\). Conjecture~21 of \cite{kishore} permits either decreasing surplus \(p_i(r_i-t)\) or decreasing reservation value \(r_i\), optimizing the threshold and every equal-key permutation separately. Denote the better utility by \(P\). In particular a tie between types can interleave them.
+
+In a list scanned without stopping let \(C_k\) be the number of inspections before position \(k\), put \(d_k=\E x^{C_k}\), and set \(E_j=\sum_{k=1}^j d_k\). The list is fixed, so whether an entry reaches its turn can be determined by exposing its lifetime after processing the preceding entries. If weights are sorted in decreasing order, put
+\[
+ W(t)=\sum_k d_k w_{(k)}(t),\qquad
+ D=\min_{t\ge0}\{t+W(t)\},\qquad W(t^*)=t^* .
+\]
+The balance equation has a unique solution since \(W\) is continuous and nonincreasing and vanishes for large \(t\). The greedy opener maximizes expected total opened weight even among adaptive openers \cite[Lemma~1]{kishore}. Thus \(W(t)\) dominates the value of any list with these weights. The Brown--Uru Lagrangian \cite{brownuru} specializes to \(D\) in U, and the same expression upper-bounds R \cite[Remark~3]{kishore}. The competition-aware rule \(\ALG(t^*)\) uses surplus order. We use the guarantees
+\begin{equation}
+ O_R\le D,\qquad
+ \E u(\ALG(t^*))\ge t^*\ge D/2.
+ \label{eq:half}
+\end{equation}
+The first two inequalities involving utilities follow from Lemma~1 and Theorem~9 with its proof in \cite{kishore}. The last follows by evaluating the minimum at \(t^*\).
+
+Weitzman's reservation order is optimal without removal \cite{weitzman}. At \(x=1\) the balance equation on capped rewards also recovers the classical independent-variable threshold of Samuel-Cahn \cite{samuel}. Brown and Uru obtain a stronger guarantee under a compatibility condition on their orders \cite{brownuru}. For heterogeneous boxes under removal, Theorem~15 of \cite{kishore} already bounds the best block-wise list, and Proposition~30 there addresses surplus order alone. The freedom to split a type at a tie is the issue in Conjecture~21. A separate question in Appendix~C.3 of \cite{kishore} concerns the best fixed list.
+
+\section{A singleton defeats both priorities}
+Fix \(0<x<1\). Write \(\beta=(1-x)/x\) and \(L(j)=\log_{1/x}(1+\beta j)\). Example~14 of \cite{kishore} consists of \(n\) independent long shots A of height \(H=1/s\) and success probability \(p=s/L\), where \(0<s<1\) and \(L=L(n)\), together with \(b=\lceil n/L^2\rceil\) sure B boxes of value 1. Inspections are free. Take \(n\) sufficiently large throughout. The split list of that paper inspects \(m=\lceil b/L^2\rceil\) entries of A followed by B, accepting every success. Our modification adds one sure box C of value \(c=1+1/L\), with \(1<c<H\). Here \(c\) denotes a reward.
+
+\begin{theorem}\label{thm:conj}
+For every \(0<x<1\), the infimum of \(P/O_C\) over two-point instances of positive optimum equals \(1/2\). Three types suffice, even with strictly positive inspection costs. The same infimum holds for \(P/O_U\) and \(P/O_R\). All bounds permit ex ante random mixtures of thresholds, orders, and tie-breaks.
+\end{theorem}
+
+\begin{lemma}\label{lem:clock}
+Put \(N_j=C_{j+1}\), the number of inspections in a no-stop prefix of length \(j\). Then \(\E x^{-N_j}=1+\beta j\), \(E_j=\E N_j\le L(j)\), and \(d_{j+1}\le E_j/j\) for \(j>0\). For \(j=m,b,n,n+b\), both \(N_j/L\to1\) in probability and \(E_j/L\to1\) as \(n\to\infty\).
+\end{lemma}
+\begin{proof}
+Conditional on the prefix clock \(C_k\), the next entry increments it with probability \(x^{C_k}\). Thus the expected increment of \(x^{-C_k}\) is \(\beta\). Summation and Jensen's inequality give the identity and the mean bound, as in \cite[Lemma~12]{kishore}. Since the clock is nondecreasing, \(d_k\) is nonincreasing, which gives the last finite inequality.
+
+For each listed \(j\), \(\log_{1/x}j=L+O(\log L)\). Markov's inequality on \(x^{-N_j}\) bounds \(\Prob(N_j>(1+\epsilon)L)\) by \((1+\beta j)x^{(1+\epsilon)L}=o(1)\). For \(d=\lfloor(1-\epsilon)L\rfloor\), \(0<\epsilon<1\), assign independent lifetimes before inspection. The number of prefix entries that would survive \(d\) removal steps has mean \(\mu=jx^d\) with \(\mu/d\to\infty\) and variance at most \(\mu\). If at least \(d\) have such lifetimes, the no-stop run can inspect at least \(d\) entries. Chebyshev's inequality gives \(\Prob(N_j<d)\le\mu/(\mu-d)^2=o(1)\). This proves convergence in probability. The same lower tail bound gives \(\liminf E_j/L\ge1-\epsilon\), and \(E_j\le L(j)\) gives the matching upper limit.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+At fixed \(s,x\) the expected utility of the split list tends to
+\[
+ v_s=1+(1/s-1)(1-e^{-s}).
+\]
+This holds also when the extra singleton is present and omitted.
+\end{lemma}
+\begin{proof}
+Expose the no-stop A prefix even on paths where the list would accept early. Its failure probability is \(\E(1-s/L)^{N_m}\to e^{-s}\) by Lemma~\ref{lem:clock} and boundedness. Conditional on \(N_m\), all B boxes have disappeared with probability \((1-y)^b\), \(y=x^{N_m}\). The geometric sum gives \((b+1)y(1-y)^b\le1\). Hence the unconditional loss probability is at most \((1+\beta m)/(b+1)=o(1)\). A hit pays \(H\), and on failure the list gets 1 whenever a B remains. These estimates give the formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conj}]
+The total expected reward contributed by A is at most \(pH E_n\le1\). Indeed, a decision to inspect is independent of that box's reward, and the greedy opener for unit weight on A and zero elsewhere inspects A first. The bound holds in every subproblem with at most \(n\) shots, even with auxiliary randomization.
+
+For surplus order and \(0\le t\le1\), C strictly precedes both A and B. Its advantage over A is \(c-t-p(H-t)\), decreasing in \(t\), and at \(t=1\) this equals \(s/L>0\). Its advantage over B is \(1/L\), including at the endpoint under the positive-part convention. The rule therefore earns \(c\) in round one.
+
+At \(t>1\) all B are ineligible. Even an unrestricted commitment policy on A and C gets at most \(c+\eta\), where \(\eta=pH/(1-x)\). Induct on the number of available A boxes when C is present. Opening C earns at most \(c\), since any continuation after discarding C is worth at most 1. When opening A, an optimal policy takes a hit of maximal height \(H\). On failure, the survival of C and the induction hypothesis bound the action by
+\[
+ pH+(1-p)\{x(c+\eta)+(1-x)\}\le c+\eta .
+\]
+For the inequality, drop the factor \(1-p\) on the nonnegative braces and use \(pH=(1-x)\eta\) and \(c\ge1\). This covers every insertion position of C at a surplus crossing. In the free instance even optional acceptance at threshold equality cannot help at \(t=1\), since C has already won, or at \(t=c\), by the same singleton bound.
+
+Reservation order puts all A before every eligible sure box. In the no-stop run each such sure box is available after the A prefix with probability \(d_{n+1}\). Stopping earlier can only remove opportunities to inspect a sure box. Thus the reservation rule earns at most
+\[
+ 1+c(b+1)d_{n+1}\le 1+c(b+1)L/n .
+\]
+If all sure boxes are ineligible, the A bound alone suffices. These bounds are uniform over thresholds and ties. A random mixture averages constituent utilities.
+
+At fixed \(s\) both upper bounds tend to 1. Lemma~\ref{lem:split} gives \(\liminf O_C\ge v_s\). Since \((1-e^{-s})/s\to1\), \(v_s\to2\) as \(s\downarrow0\). Taking the limits in that order gives an infimum at most \(1/2\) for all three denominators. Conversely \(P\ge\E u(\ALG(t^*))\), so \eqref{eq:half} supplies the lower bound.
+
+For strictly positive costs choose a common height \(J>H,c\). Replace each type of success probability \(u\) and height \(h\) by a box paying \(J\) on success at cost \(u(J-h)\). Its cap is \(h\), so its eligibility and both keys are preserved. Each candidate and the split list accepts every success it inspects. They inspect the same boxes under coupled success indicators and lifetimes. Conditional on reaching any inspected box its expected contribution to net utility is \(uJ-u(J-h)=uh\). Their expected utilities are therefore preserved individually. The split list still lower-bounds \(O_C\).
+\end{proof}
+
+At \(x=0\) the surplus order at zero threshold chooses the best positive expected net gain in the single available inspection. At \(x=1\) reservation order at zero threshold attains the optimum on these two-point laws \cite{weitzman}. A success has raw height at least its cap and hence at least every remaining cap, and a failure leaves outside option zero. Thus the two endpoint ratios are 1.
+
+\subsection{A finite rational certificate}
+Set \(x=1/2\), \(T=128\), \(n=2^T-1\), \(s=1/T\). Then \(L=H=T\), \(p=T^{-2}\), \(b=2^{114}\), \(m=2^{100}\), and \(c=129/128\). The two candidate bounds above give
+\[
+ P\le \max\{c+2/T,\,1+c(b+1)T/n\}=131/128 .
+\]
+For \(d=T-6\log_2T=86\), the mean number of prefix entries surviving \(d\) removals is \(m2^{-d}=T^2\). Lemma~\ref{lem:clock}'s counting argument gives
+\[
+ \Prob(N_m<d)\le \frac{T^2}{(T^2-d)^2}\le (T-1)^{-2},\qquad
+ \Prob(\text{all B lost after prefix})\le\frac{1+m}{1+b}\le 2/T^2 .
+\]
+On \(N_m\ge d\), the first \(d\) opened shots have independent outcomes. The two-term inclusion-exclusion bound for a hit and the fallback estimate give
+\[
+ O_C\ge 1+(T-1)(1-(T-1)^{-2})
+ \left(dp-\binom d2 p^2\right)-2/T^2
+ =\frac{221691143}{133169152}.
+\]
+Consequently
+\begin{equation}
+ \frac{P}{O_C}\le\frac{136290304}{221691143}<\frac58
+ =1-\frac{1}{8/3}<1-\frac1e .
+ \label{eq:witness}
+\end{equation}
+The first four terms of the exponential series sum to \(8/3\), and the remaining terms are positive. The same rational certificate applies with \(J=256\) in the cost transformation. The numerator and denominator bounds in this argument are one-sided.
+
+
+\section{Exact limits without the singleton}
+\begin{theorem}\label{thm:limits}
+On unmodified Example~14, at fixed \(0<x,s<1\) the split list, the best fixed list in either variant, and all three optima \(O_C,O_U,O_R\) tend to \(v_s\). The best block-wise list tends to 1 in either variant, \(\E u(\ALG(t^*))=1\) for all sufficiently large \(n\), and \(D\to2-s\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:split} gives the common lower bound in the first assertion. For the upper bound fix \(\epsilon>0\), put \(d=\lceil(1+\epsilon)L\rceil\), and preassign an iid stream of A draws in order of actual inspection. The chance that any box could still be opened after \(d\) continuations is at most \((n+b)x^d=o(1)\), by a union bound on initial lifetimes. Up to that time an adaptive policy sees at most \(d\) draws from the A stream. Its probability of ever seeing an A hit is at most \(1-(1-p)^d+o(1)\). Even with permanent recall it earns at most \(1+(H-1)\ind_{\{\text{A hit}\}}\). Taking \(n\to\infty\) and then \(\epsilon\downarrow0\) gives the claimed upper bound.
+
+A B-only block earns 1. With A before B, the bound \(1+bd_{n+1}=1+o(1)\) follows as in Theorem~\ref{thm:conj}. With B before A use the no-stop clock \(C=N_b\). Conditional on that clock, the A boxes undergo \(C\) initial thinnings. The virtual-time identity started at \(x^{-C}\) and Jensen's inequality bound the expected further inspections by \(\log_{1/x}(1+n\beta x^C)\). Taking expectations and using \(\E x^C=d_{b+1}\le L(b)/b\) gives \(O(\log L)=o(L)\) A inspections. Their expected contribution is \(o(1)\), since \(pH=1/L\). Either single block also satisfies the bound. This recovers the block estimate of \cite[Theorem~15]{kishore}.
+
+The A and B weights agree at \(t_c=(1-pH)/(1-p)\to1\), with \(0<t_c<1\) eventually. There \(W(t_c)=p(H-t_c)E_{n+b}\to1-s\) by Lemma~\ref{lem:clock}. Thus \(W(t_c)<t_c\) eventually and \(t^*<t_c\). B has strictly greater weight below the crossing, so the first sure box is taken.
+
+Evaluating at \(t=1\) gives \(D\le1+p(H-1)E_n\), whose right-hand side tends to \(2-s\). A minimizer \(t_n\) is bounded because \(t+W(t)\ge t\). The B-only order gives \(W(t)\ge\pos{1-t}E_b\), forcing \(t_n\ge1-o(1)\). On \(0\le t\le H\), the A-only order gives, uniformly,
+\[
+ t+W(t)\ge t+p(H-t)E_n=1+(1-s)t+o(1).
+\]
+For \(t\ge H\), the objective is at least \(H=1/s\ge2-s\). These estimates prove the lower limit for the minimum.
+\end{proof}
+
+\section{A factor of two between achievable utility and the dual}
+\begin{theorem}\label{thm:bench}
+Fix \(0<x<1\). In each of R and U the infimum of \(O/D\) on instances with \(D>0\) is \(1/2\). Two types with positive inspection costs suffice, and on the exhibiting family \(O_R=O_U=O_C\) at every size.
+\end{theorem}
+\begin{proof}
+Proposition~18 and Remark~19 of \cite{kishore} give tightness in U and explain how recall helps on their free-inspection example. We give every success the same raw height. Take \(N\) shots and write \(E=E_N\), \(H=E\), \(p=E^{-2}\). For large \(N\), \(H>1\). Indeed, Jensen gives \(d_k=\E[1/x^{-C_k}]\ge1/(1+\beta(k-1))\), and the partial sums diverge. Choose \(J>H\). A shot pays \(J\) with probability \(p\) and costs \(p(J-H)>0\). One sure box pays \(J\) and costs \(J-1>0\). The two reservation values are \(H\) and 1. A positive reward is maximal and further inspection costs money, so it is optimal to stop on every success. Before success the outside option is zero in all three models.
+
+If the sure box is absent, the conditional expected net contribution of an opened shot is \(pH\), and the expected number opened is at most \(E\). The resulting value is at most 1. When the sure box is present, taking it gives 1. Put \(\eta=pH/(1-x)\). Induction on the number of remaining shots bounds a shot-first action by
+\[
+ pH+(1-p)\{x(1+\eta)+(1-x)\}\le 1+\eta .
+\]
+Thus the common optimum lies in \([1,1+1/((1-x)E)]\).
+
+For \(0\le t<1\), the order with the sure box first opens \(E_{N+1}-1\ge E-1\) shots in expectation in its no-stop run. It gives \(t+W(t)\ge1+p(H-1)(E-1)\). For \(1\le t\le H\), putting the shots first gives \(t+W(t)\ge t+p(H-t)E\), which is increasing in \(t\). For \(t\ge H\) the objective is at least \(H\). With the chosen parameters all three lower bounds are at least \(2-2/E\) (for the last, \(E+2/E\ge2\)). It follows that \(\limsup O/D\le1/2\). Feasibility of the balancing rule and \eqref{eq:half} give the reverse inequality.
+\end{proof}
+
+A rational specialization avoids using \(E_N\) as an input parameter. At \(x=1/2\) take \(T=128,\ N=2^T-1,\ p=T^{-2},\ H=T,\ J=2T\). Now \(E_N\le T\), so the shots alone are worth at most 1 and \(O_R=O_U\le1+2/T\). For \(d=T-2\log_2T=114\), the mean \(\mu=N2^{-d}\) lies between \(T^2-1\) and \(T^2\). The survivor count and Chebyshev's inequality give
+\[
+ E_N\ge d\left(1-\frac{T^2}{(T^2-1-T)^2}\right)
+ =\frac{30119785074}{264225025}.
+\]
+The three threshold ranges in the proof give \(D\ge1+p(H-1)(E_N-1)\) because \(pE_N\le1\). Thus the middle affine bound is increasing, and \(1+p(H-1)(E_N-1)\le H\). In particular
+\[
+ O_R=O_U\le\frac{65}{64},\qquad D\ge\frac{8120718935823}{4329062809600},
+ \qquad \frac{O_R}{D}\le\frac{338208032000}{624670687371}<\frac58 .
+\]
+
+\section{Four boxes separate four policy classes}
+\subsection{Bellman equations and occupation measures}
+Let \(S\) be the unopened inventory and \(K\) the multiset of surviving opened positive rewards. Set \(m(K)=\max(K\cup\{0\})\). Write \(K_v=K\cup\{v\}\) with zero entries suppressed. On continuation after inspecting \(i\), independently thin \(S\setminus\{i\}\) to \(S'\). In R put \(K'=K_v\). In U thin \(K_v\) independently to \(K'\). With \(B\) denoting remaining expected utility, the dynamic program is
+\begin{align}
+ Q_i(S,K)&=-c_i+\E_v\max\{m(K_v),\ \E[B(S',K')\mid S,K,i,v]\},\nonumber\\
+ B(S,K)&=\max\bigl(\{m(K)\}\cup\{Q_i(S,K):i\in S\}\bigr).
+ \label{eq:bell}
+\end{align}
+For commitment use empty holdings on continuation and immediate claim \(v\). For a fixed list use its surviving subword and permit only the first entry as an inspection action. Observations about omitted boxes give independent randomization and cannot improve stopping. Every continuation reduces \(|S|\), so induction proves \eqref{eq:bell}, including \(B(\varnothing,K)=m(K)\). Any shorter list can be completed at its end and stopped at the old endpoint. Appending all omitted blocks gives the corresponding statement for block-wise lists.
+
+There is a finite linear program with both pre-inspection and post-outcome states. Write \(r(z,a)\) for the immediate return of an action (negative cost, zero on continuation, or terminal claim), and \(P(z'|z,a)\) for its nonterminal transition probabilities. With initial state \(z_0\), its primal occupation variables \(f\) and dual state values \(u\) satisfy
+\begin{align*}
+ \max_{f\ge0}\quad &\sum_{z,a} f(z,a)r(z,a),&
+ \sum_a f(z,a)&=\ind_{\{z=z_0\}}+\sum_{y,a}P(z|y,a)f(y,a),\\
+ \min_u\quad &u(z_0),&
+ u(z)&\ge r(z,a)+\sum_{z'}P(z'|z,a)u(z') .
+\end{align*}
+An inspection enters its post-outcome states with the box's reward law. There, claiming and continuing are distinct actions. Equation~\eqref{eq:bell} gives feasible dual values on every state. Send unit initial mass along maximizing actions, stopping on ties and preferring A among tied inspections. Transition probabilities determine every subsequent edge mass. Multiplying the tight inequalities by these masses and summing cancels every noninitial state value by flow conservation. The expected reward less the expected cost therefore equals \(u(z_0)\).
+
+\subsection{An exact instance}
+\begin{theorem}\label{thm:four}
+Take \(x=1/2\) and two copies each of A and B. A pays 8 with probability \(1/4\) and costs \(1/4\). B pays 4 with probability \(3/4\) and costs zero. In both R and U the adaptive optimum strictly exceeds the best fixed list, which strictly exceeds the best block-wise list, which strictly exceeds the balancing threshold.
+\end{theorem}
+\begin{proof}
+The caps are 7 and 4. The first four no-stop opening probabilities are \(1,1/2,3/8,19/64\), by the clock increment in Lemma~\ref{lem:clock}. Below both caps the weights are \(w_A=(7-t)/4,\ w_B=3(4-t)/4\), crossing at \(5/2\). With \(S_1=1+1/2,\ S_2=3/8+19/64\), solving \(t=S_1w_B+S_2w_A\) gives \(t^*=1453/587<5/2\), so its order is \wrd{BBAA}. The adjacent slopes of \(t+W(t)\) at the crossing are \(1-3S_1/4-S_2/4=-75/256\) and \(1-S_1/4-3S_2/4=31/256\). This objective is convex since \(W\) is the maximum over orders of positive sums of convex weights. Thus \(D=2531/512\) at the crossing.
+
+For completeness, the threshold utility can be computed with a forward scan. At position \(k\) let \(g_j\) be the mass still searching after \(j\) openings of earlier entries, initially \(g_0=1\). The mass \(g_j(1-x^j)\) keeps count \(j\), and \(g_j x^j(1-p_i)\) proceeds with count \(j+1\). The contribution of entry \(i\) is \(\sum_j g_jx^j(p_i h_i-c_i)\). The four updates give \(58733/16384\).
+
+Table~\ref{tab:lists} evaluates every full word with unrestricted stopping. To reproduce an entry from \eqref{eq:bell}, average over all subwords of the remaining word after an inspection, counting each mask with probability \(2^{-(|S|-1)}\). In U apply the same operation to the holdings. The two homogeneous block orders are the first and last rows. Table~\ref{tab:classes} follows by taking the indicated maxima and allowing either first action in the adaptive recurrence.
+\begin{table}[htbp]\centering
+\caption{Fixed-list values on the four boxes, in units of \(1/16384\).}\label{tab:lists}
+\begin{tabular}{lrr}\toprule
+Word & R & U\\\midrule
+\wrd{AABB} & 59980 & 59980\\
+\wrd{ABAB} & 61324 & 60460\\
+\wrd{ABBA} & 62236 & 61021\\
+\wrd{BAAB} & 66060 & 58284\\
+\wrd{BABA} & 65756 & 58493\\
+\wrd{BBAA} & 65276 & 58733\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]\centering
+\caption{The four policy values and their common upper bound.}\label{tab:classes}
+\begin{tabular}{lrr}\toprule
+ & R & U\\\midrule
+Lagrangian \(D\) & \(2531/512\) & \(2531/512\)\\
+Adaptive optimum & \(2095/512\) & \(15259/4096\)\\
+Best list & \(16515/4096\) (\wrd{BAAB}) & \(61021/16384\) (\wrd{ABBA})\\
+Best block-wise list & \(16319/4096\) (\wrd{BBAA}) & \(14995/4096\) (\wrd{AABB})\\
+Balancing threshold & \(58733/16384\) & \(58733/16384\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The two root inspection values are
+\[
+ (Q_A,Q_B)_R=\left(\frac{7793}{2048},\frac{2095}{512}\right),\qquad
+ (Q_A,Q_B)_U=\left(\frac{15259}{4096},\frac{58733}{16384}\right).
+\]
+In R opening B first provides insurance for later A inspections. In U the optimum starts with A. After an A failure, with one A still available, the policy opens A if both B boxes survive and B if only one survives. Its value equals \(O_C\) on this instance. The narrowest gap in U is between the adaptive optimum and \wrd{ABBA}, of size \(15/16384\).
+
+For the primal certificate, Table~\ref{tab:flow} aggregates the probability flows by terminal claim and type of opening. Each terminal column sums to one. Multiplying the claim masses by \(0,4,8\) and charging \(1/4\) per A opening gives respectively
+\[
+ \frac{17575}{4096}-\frac{815}{4096}=\frac{2095}{512},\qquad
+ \frac{16499}{4096}-\frac{155}{512}=\frac{15259}{4096}.
+\]
+These match the maximizing Bellman values. The full state masses and potentials, indexed by the two unopened counts and the number of held 4s, are given in Appendix~\ref{app:certificate} and checked in Lean. In all rows a reward of 8 is claimed immediately. Comparing the rational entries of Table~\ref{tab:classes} proves strictness.
+\end{proof}
+\begin{table}[htbp]\centering
+\caption{Primal occupation measures aggregated over claim and inspection actions.}\label{tab:flow}
+\begin{tabular}{lrr}\toprule
+Action & R mass & U mass\\\midrule
+Claim 0 & \(2069/16384\) & \(4845/16384\)\\
+Claim 4 & \(11055/16384\) & \(6579/16384\)\\
+Claim 8 & \(815/4096\) & \(155/512\)\\
+Inspect A & \(815/1024\) & \(155/128\)\\
+Inspect B & \(9/8\) & \(2193/4096\)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A finite illustration of the cost transformation.}
+Take one free sure 1 and four free shots paying 4 with probability \(1/16\), again at \(x=1/2\). Now replace both high rewards by 8, charging 7 for the sure box and \(1/4\) per shot. The caps are 1 and 4 under both implementations. The dual is \(6571/5120\), minimized at \(4/5\) with slopes \(-1451/16384\) and \(317/512\). Both balancing rules use \(t^*=22188/34219\), take the sure box first, and earn 1. Applying \eqref{eq:bell} to the free instance gives \(O_R=84524269/67108864\), attained by the sure-first block, while \(O_U=O_C=1\). For the costly instance the best block, the best fixed list, and all three adaptive optima equal 1. The sure-first block is optimal in every case. To see the change in incentives directly, compare the root values of opening a shot first. That action is worth \(61171021/67108864\) in the free R instance. It is worth \(1790543/2097152\) in the free U and C instances and in all three costly variants. The optimal costly flow pays 7 and collects 8 with certainty. Thus changing how the same caps are implemented can eliminate the entire value of recall.
+
+
+\section{Every fixed list can lose with two free types}
+\begin{theorem}\label{thm:free}
+For \(x=1/2\), there are finite instances with two types and free inspections on which every fixed list in R, even with optimal stopping, earns less than \((389/500)O_R\).
+\end{theorem}
+\begin{proof}
+Use the reward laws in the uniform-deadline construction of Qin et al.~\cite[Theorem~3]{qin}. Here the horizon arises from independent geometric lifetimes. Let \(K\) be an integer tending to infinity. Each type has \(2^K\) copies. A pays 1 with probability \(p_A=1/(aK)\) and B pays \(K\) with probability \(p_B=1/(bK^2)\), where \(a=513/1000,\ b=1541/1000\). Set \(h_\pm=K\pm\lceil\sqrt K\rceil\).
+
+In R a free list can always run to exhaustion and then claim its largest reward. This dominates every stopping rule on that list, path by path. The probability that any box is available beyond \(h_+\) openings is at most \(2^{K+1-h_+}\). Multiplication by the maximal reward \(K\) still gives a vanishing bound. The word actually inspected in the first \(h_+\) openings of a no-stop run depends only on lifetimes. Conditional on it the rewards retain their product law. Pad a shorter word to \(h_+\) with hypothetical independent draws for an upper bound. With \(l\) draws of A and \(j=h_+-l\) of B, the expected maximum is
+\[
+ [1-(1-p_A)^l](1-p_B)^j+K[1-(1-p_B)^j].
+\]
+Uniformly over the counts this is \(g(l/K)+o(1)\), where \(g(z)=1-e^{-z/a}+(1-z)/b\). Indeed, \(l\log(1-p_A)=-l/(aK)+O(K^{-1})\) and \(K[1-(1-p_B)^j]=j/(bK)+O(K^{-1})\). Since \(h_+/K\to1\), the uniform upper bound on list utility tends to \(\max_{[0,1]}g\). Differentiation gives the interior maximizer \(a\log(b/a)\). The bound is uniform over words and hence over their random mixtures.
+
+For an adaptive policy, attempt A until a 1 appears, then attempt B up to a total of \(h_-\) openings, keeping the best reward. Stop if the requested type is exhausted. For each type the number of copies with initial lifetime surviving \(h_-\) removals has mean \(2^{K-h_-}\gg h_-\) and variance at most its mean. With probability \(1-o(1)\) each type has at least \(h_-\) such copies. Any requested sequence is feasible on that event, independently of the reward streams. Off the event the utility is nonnegative.
+
+On this common availability event let \(G\) be the first A success trial in an infinite stream. Put \(P_K=1-(1-p_A)^{h_-}\) and \(j=(h_--G)^+\). The insurance reward has expectation \(P_K\to P_0=1-e^{-1/a}\). Also \(\E j=h_--P_K/p_A\), by the tail sum for \(\min(G,h_-)\). Given \(j\) B trials after an A success, the expected upgrade is \((K-1)[1-(1-p_B)^j]=j/(bK)+o(1)\) uniformly, including for zero trials. We obtain \(\liminf O_R\ge P_0+(1-aP_0)/b\). Combining the two estimates yields
+\[
+ \limsup_{K\to\infty}\frac{\text{best fixed list}}{O_R}
+ \le \frac{1-a/b+(1-a\log(b/a))/b}{(1-a/b)(1-e^{-1/a})+1/b}
+ \le\frac{3889543}{5000000}<\frac{389}{500}.
+\]
+
+For the rational comparison, put \(y=(b-a)/(b+a)\),
+\(S=2\sum_{j=0}^{15}y^{2j+1}/(2j+1)\), and \(T=\sum_{j=0}^{18}(1/a)^j/j!\).
+The series for the logarithm gives
+\(S<\log(b/a)<S+2y^{33}/(33(1-y^2))\), and both endpoints multiplied by \(a\) lie in \((0,1)\). Since \(e^{-1/a}<1/T\), replacing the logarithm by \(S\) in the numerator and the exponential by \(1/T\) in the denominator gives a rational upper bound. Rounding it upward to seven decimal places gives the displayed fraction. Strict slack below \(389/500\) implies the assertion for every sufficiently large finite \(K\).
+\end{proof}
+
+\section{Tractable cases and small inventories}
+\begin{proposition}
+With two two-point types of explicit total multiplicity \(n\), \eqref{eq:bell} computes an optimal policy in polynomial time in either variant and under commitment.
+\end{proposition}
+\begin{proof}
+Choose to stop at the first globally maximal reward. Until then only the lower positive height can be held. In U keep \((a,b,h)\), the two unopened counts and the count of surviving lower hits. After subtracting one inspected box and adding its lower hit, if any, the three counts thin by independent binomial laws. For R replace \(h\) by a presence bit. For C suppress it. Equal high rewards require no positive holding state. The transition probabilities and all legal action values depend only on this information, so backward induction gives the unrestricted optimum. There are \(O(n^3)\) U states with at most \(O(n^3)\) successor triples per outcome and only two inspection choices. R and C need \(O(n^2)\) states. For rational inputs a deterministic policy's payoff is a sum of complete history probabilities times rewards and costs. Common denominators divide products of the input denominators with polynomial exponents because a history has at most \(n\) reward trials, \(O(n^2)\) survival trials, and additive costs. Values have polynomial bit length since rewards and total costs bound their magnitudes. This analysis uses the explicitly listed inventory. For arbitrary finite support in R the two unopened counts and the largest held value still suffice. In U several distinct held heights can affect the continuation.
+\end{proof}
+
+\begin{proposition}\label{prop:small}
+For arbitrary finite supports and at most two boxes, the best fixed list attains the adaptive optimum. For three boxes the equality still holds under immediate commitment. Four is the minimum size for a strict commitment gap. In either recall model the best fixed list on three boxes guarantees at least \(2/3\) of the corresponding optimum.
+\end{proposition}
+\begin{proof}
+With at most two boxes, choose an optimal first inspection or stop. The remaining inspection choice is unique whenever the policy continues. For three boxes under commitment there are no retained rewards after rejecting the first draw. At a round start where both remaining boxes survive the optimal action depends only on that pair. Use its preferred order, or stop there if optimal. Where only one survives, optimal stopping on the same list implements the optimal action. On the instance of Theorem~\ref{thm:four}, the commitment optimum and list values coincide with their U counterparts (the commitment recursion in \eqref{eq:bell} gives \(15259/4096\) and \(61021/16384\)). Thus four suffice.
+
+More generally, let \(M\) be a uniform \(k\)-subset of \(n\) boxes. The restricted optima satisfy \(\E_M O(M)\ge(k/n)O\) in R, U, and C. To see this, for a fixed \(M\) simulate a full optimal policy. Supply independent virtual rewards and lifetimes for omitted boxes. An inspection outside \(M\) uses a virtual round in which we privately thin the virtually available marked inventory on continuation, including opened marked rewards in U. A marked inspection uses its real reward and real thinning on continuation. Ignore any virtually expired marked box. Each virtual round has the full transition law, and every virtually available marked box remains physically available until the real game takes its next step. Successive virtual actions can be evaluated within a real decision. If the real game runs out of unopened boxes early, it can claim its current best held reward, which bounds any subsequent virtually collectible marked reward. Under commitment a future marked acquisition is then impossible.
+
+The restricted payoff dominates the full collected reward times its marked indicator, less the costs of the marked inspections in the simulated run. Conditional on any fixed \(M\) the simulated full history has its original law (it may be completed privately after forced termination). Averaging over \(M\) multiplies both the reward and the expected inspection cost by \(k/n\). Optimality on each restricted instance gives the claim. For \(n=3,k=2\), some pair has optimum at least \(2O/3\). Its list can ignore the third box.
+\end{proof}
+
+\paragraph{Open questions.}
+Theorem~\ref{thm:conj} answers Conjecture~21 for the two specified orders. For the best arbitrary fixed list in R, the half guarantee and Theorem~\ref{thm:free} leave the proposed \(1-1/e\) guarantee in Appendix~C.3 of \cite{kishore} open. The corresponding list question in U and an efficient guarantee strictly above half of the true optimum on arbitrary heterogeneous instances also remain open. Theorem~\ref{thm:bench} shows that any such improvement needs a comparison tighter than \(D\) on some instances.
+
+\paragraph{Verification materials.}
+The Python verifier computes the two finite bounds, all small-instance list values, and the optimal flows. Independent word and count recursions agree on the adaptive optima. Lean checks the finite comparisons, all six four-box words, and both state certificates in Appendix~\ref{app:certificate}. The asymptotic results follow from the proofs above.
+
+\appendix
+\section{The state certificate for four boxes}\label{app:certificate}
+Table~\ref{tab:states} gives the integer numerators of the dual potential and the incoming primal mass at each pre-inspection state. In state \((a,b,h)\), \(a,b\) are unopened counts and \(h\) counts held rewards of 4. In R all positive counts are represented by one bit. The root has mass 1. The entries marked with a dash are outside the R state space.
+\begin{table}[htbp]\centering
+\caption{Potentials \(u\) and state masses \(f\), each multiplied by 4096.}\label{tab:states}
+\begin{tabular}{rrr@{\qquad}rr@{\qquad}rr}\toprule
+ & & & \multicolumn{2}{c}{R} & \multicolumn{2}{c}{U}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\(a\) & \(b\) & \(h\) & \(4096u\) & \(4096f\) & \(4096u\) & \(4096f\)\\\midrule
+2 & 2 & 0 & 16760 & 4096 & 15259 & 4096\\
+2 & 1 & 0 & 15744 & 128 & 13800 & 0\\
+2 & 1 & 1 & 20608 & 384 & 19456 & 0\\
+1 & 2 & 0 & 15552 & 0 & 14368 & 384\\
+2 & 0 & 0 & 9856 & 136 & 9856 & 0\\
+2 & 0 & 1 & 20608 & 408 & 19456 & 0\\
+2 & 0 & 2 & -- & -- & 19456 & 0\\
+1 & 1 & 0 & 14336 & 256 & 13184 & 768\\
+1 & 1 & 1 & 19456 & 840 & 19456 & 0\\
+0 & 2 & 0 & 13824 & 0 & 13824 & 456\\
+1 & 0 & 0 & 7168 & 355 & 7168 & 480\\
+1 & 0 & 1 & 19456 & 1137 & 19456 & 0\\
+1 & 0 & 2 & -- & -- & 19456 & 0\\
+0 & 1 & 0 & 12288 & 128 & 12288 & 969\\
+0 & 1 & 1 & 16384 & 456 & 16384 & 0\\
+0 & 0 & 0 & 0 & 219 & 0 & 609\\
+0 & 0 & 1 & 16384 & 729 & 16384 & 0\\
+0 & 0 & 2 & -- & -- & 16384 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+To check a row, subtract the inspected box from \((a,b)\). On a lower hit increase \(h\) by one. Compare the immediate claim with the mean potential after thinning. Each count \(j\) thins to \(i\) with probability \(\binom ji 2^{-j}\), independently, except that R keeps the presence bit. A top hit claims 8. Averaging the two post-outcome maxima and subtracting the inspection cost gives each root or interior action value. Taking the maximum including stopping reproduces the potential column. Following tight actions with the tie convention in Section~5 and adding incoming flow reproduces the mass column. For example, in R, opening B at the root leaves \((2,1,1)\) on a lower hit with all three other boxes present. Its incoming mass is \((3/4)(1/2)^3=3/32\), the entry \(384/4096\). After a miss the corresponding state \((2,1,0)\) gets mass \((1/4)(1/2)^3=1/32\). The optimal inspection at the first of these two states is A and at the second it is B.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

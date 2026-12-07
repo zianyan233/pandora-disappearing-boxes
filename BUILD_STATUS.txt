@@ -1,0 +1,47 @@
+Local preprint build | 2026-12-07 | PASS
+
+Manuscript
+  paper/main.pdf, 12 pages, Yuanhongde Wang
+  pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), BibTeX 0.99d
+  pdflatex -halt-on-error main.tex && bibtex main &&
+  pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  All four commands exited 0 in paper/.
+  Settled build, all passes: 0 warnings, 0 errors, 0 undefined citations
+  or references, 0 overfull or underfull boxes.
+  Fresh-directory test with only main.tex and references.bib: exit 0.
+  Initial cross-references resolved on subsequent passes. The final log
+  was clean and extracted text agreed page by page with paper/main.pdf.
+  Verified the PDF author, title, ORCID hyperlink and page boundaries.
+
+Lean
+  Lean 4.33.1, mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+  PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/PandoraDisappearingBoxes.lean
+  Exit 0. All 21 named theorems have #print axioms reports.
+  0 warnings, 0 errors, 0 sorry. Every report lists exactly
+  [propext, Classical.choice, Quot.sound].
+  Kernel checks include 15 R and 18 U Bellman potentials, state flows,
+  terminal masses and objectives, both root actions in each model, all six
+  list values per model, the balancing rule, and the strict inequalities.
+  The standalone Lake configuration also passed Lake's TOML parser.
+
+Exact Python verifier
+  Python 3.12.3, standard library, assertions enabled, shell pipefail set
+  OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify.py | diff -u scripts/results.txt -
+  Exit 0, empty diff. The 38-line, 2681-byte output also matches the
+  read-only source probe's results.txt.
+
+Arithmetic correction
+  5/8 = 1 - 1/(8/3). Strict inequality at that rational endpoint is false.
+  Lean proves the equality and the strict comparison 5/8 < 1 - 1/exp(1).
+  The finite witness therefore refutes the proposed factor.
+
+Publication metadata
+  CITATION.cff passed the official CFF 1.2.0 JSON schema.
+  .zenodo.json parsed and its author ORCID, preprint type, title and
+  cc-by-4.0 license matched the manuscript metadata.
+  DOI pending. The author correspondence is a local draft.
+
+SHA-256 of delivered files
+  36f2c842c0f04ebf7a5de46489de8be905aed25d5a1ed3544bdcea9fb1e9090c  paper/main.pdf
+  088aa3a18f62ef474d7c168802390a91d87ff5d86d8daa57aa56afc5f55d5cc6  lean/verification.log
+  48465b08d87099e59844d063de4d0dd61f079fba2a63da5f45e7632a795f87ce  scripts/results.txt
